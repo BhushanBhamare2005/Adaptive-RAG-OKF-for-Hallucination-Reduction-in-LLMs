@@ -13,9 +13,7 @@ export async function getDocuments() {
 export async function uploadDocument(file: File) {
   const form = new FormData();
   form.append('file', file);
-  const { data } = await api.post('/documents/upload', form, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  });
+  const { data } = await api.post('/documents/upload', form);
   return data;
 }
 
